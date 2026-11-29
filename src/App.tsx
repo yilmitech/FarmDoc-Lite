@@ -21,7 +21,7 @@ export default function App() {
   const [outLang, setOutLang] = useState<Lang>("en");
   const [outKind, setOutKind] = useState<Kind>("poultry");
   const fileRef = useRef<HTMLInputElement>(null);
-
+const camRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const on = () => setOnline(true);
     const off = () => setOnline(false);
@@ -35,7 +35,7 @@ export default function App() {
   }, []);
 
   async function onFile(e: ChangeEvent<HTMLInputElement>) {
-    const f = e.target.files?.[0];
+    const f = e.target.value="";
     if (!f) return;
     setError("");
     setOut(null);
@@ -96,10 +96,16 @@ export default function App() {
           <button className={kind === "crop" ? "active" : ""} onClick={() => setKind("crop")}>Crop</button>
         </div>
 
-        <input ref={fileRef} type="file" accept="image/*" capture="environment" onChange={onFile} hidden />
+       <input ref={fileRef} type="file" accept="image/*" onChange={onFile} hidden />
+      <input ref={camRef} type="file" accept="image/*" capture="environment" onChange={onFile} hidden />
         <button className="photo" onClick={() => fileRef.current?.click()}>
           {photo ? <img src={photo.previewUrl} alt="Selected" /> : <span>Tap to take or choose a photo</span>}
         </button>
+
+        <div className="pick">
+        <button onClick={() => camRef.current?.click()}>Take photo</button>
+         <button onClick={() => fileRef.current?.click()}>Choose from gallery</button>
+        </div>
 
         <label>How many are affected?
           <select value={spread} onChange={(e) => setSpread(e.target.value as Spread)}>
