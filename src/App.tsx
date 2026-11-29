@@ -35,17 +35,20 @@ const camRef = useRef<HTMLInputElement>(null);
   }, []);
 
   async function onFile(e: ChangeEvent<HTMLInputElement>) {
-    const f = e.target.value="";
-    if (!f) return;
-    setError("");
-    setOut(null);
-    try {
-      setPhoto(await resizeToJpeg(f));
-    } catch {
-      setPhoto(null);
-      setError("Could not read that photo. Please use a JPEG or PNG image.");
-    }
+  const input = e.target;
+  const f = input.files?.[0];
+  if (!f) return;
+  setError("");
+  setOut(null);
+  try {
+    setPhoto(await resizeToJpeg(f));
+  } catch (err) {
+    setPhoto(null);
+    setError("Could not read that photo (" + (err instanceof Error ? err.message : "unknown error") + "). Try a JPEG or PNG.");
+  } finally {
+    input.value = "";
   }
+}
 
   async function onCheck() {
     if (!photo) return;
